@@ -4,7 +4,7 @@ The scheme makes use of the existing coupler-tracer mechanism of FMS and FMScoup
 
    
 ## Changes to the coupler
-
+https://github.com/NOAA-GFDL/FMScoupler/compare/xanadu_esm4_20190304...nikizadehgfdl:export_value_ocn2atm?expand=1
 * Call a subroutine for flux_ocean_to_atmos just before atmos loop. 
 	```
         git diff full/coupler_main.F90
@@ -29,6 +29,7 @@ Atm%fields%bc(n)%field(ind_export_value_atm)%values = Ice%ocean_fields%bc(n)%fie
 ```
 
 ## Changes to the ocean_BGC component (sender)
+https://github.com/NOAA-GFDL/ocean_BGC/pull/9/files
 * Indicate that a generic tracer has a flux_type of the new kind  'export_value', by adding the extra arguments  to the tracer call g_tracer_add. E.g.,
 ```
 call g_tracer_add(tracer_list,package_name,&
@@ -96,7 +97,7 @@ call g_tracer_add(tracer_list,package_name,&
 ```
 
 ## Changes to atmos_tracer_driver component (receiver)
-atmos_phys/atmos_shared/tracer_driver/atmos_tracer_driver.F90
+https://gitlab.gfdl.noaa.gov/fms/atmos_phys/-/merge_requests/20/diffs
 * Add a subroutine atmos_obgc_flux_init with a aof_set_coupler_flux call to match the corresponding call in OBGC module for the flux name,type,implementation
 ```
 ind_export2atm_obgc_chl = aof_set_coupler_flux(name='export2atm_chl',   &
@@ -111,6 +112,7 @@ gas_fields%bc(ind_export2atm_obgc_chl)%field(ind_export_value_atm)%values(:,:)
 
 
 ## Changes to FMS component
+https://github.com/NOAA-GFDL/FMS/compare/xanadu_esm4_20190304...nikizadehgfdl:export_value_ocn2atm?expand=1
 * Add the new fux_type in coupler/atmos_ocean_fluxes.F90 
 * Add the new indices to coupler_types.F90
 ```
