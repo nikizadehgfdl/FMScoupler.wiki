@@ -1,12 +1,14 @@
+## Plain Code Summary
+Ice%ocean_fields%bc(n)%field(ind_export_value_ice)%values --> Atm%fields%bc(n)%field(ind_export_value_atm)%values
 
-
+## What is this about?
 This is a scheme to make (array) values of some fields on OCN grid available (exported) to ATM grid. Particularly the goal is to make the concentration of Chlorophyll calculated by the Ocean component (ocean_BGC COBALT , on OCN grid) available inside the Atmosphere component (atmos_shared/tracer_driver, on ATM grid) for subsequent Chemistry calculations.  
 
 The scheme makes use of the existing coupler-tracer mechanism of FMS and FMScoupler. This mechanism is already in heavy use in the ESM models for exchanging air-sea fluxes between OCN and ATM for some tracers, particularly gas fluxes like CO2 and deposition fluxes such as iron-dust. However, these are in the form of **fluxes** , with particular flux treatment applied in surface boundary layer. It is the goal of this new scheme to make **values** (as opposed to fluxes) calculated on the OCN grid directly available on the ATM grid, after going through the exchange grid interpolations of course.
 
+## Implementation
 
-
-## Changes to the coupler
+### Changes to the coupler
 https://github.com/NOAA-GFDL/FMScoupler/compare/xanadu_esm4_20190304...nikizadehgfdl:export_value_ocn2atm?expand=1
 * Call a subroutine for flux_ocean_to_atmos just before atmos loop. 
 	```
@@ -31,7 +33,7 @@ This subroutine loops over Ice%ocean_fields%bc(n) (these are all the obgc tracer
 Atm%fields%bc(n)%field(ind_export_value_atm)%values = Ice%ocean_fields%bc(n)%field(ind_export_value_ice)%values
 ```
 
-## Changes to the ocean_BGC component (sender)
+### Changes to the ocean_BGC component (sender)
 https://github.com/NOAA-GFDL/ocean_BGC/pull/9/files
 * Indicate that a generic tracer has a flux_type of the new kind  'export_value', by adding the extra arguments  to the tracer call g_tracer_add. E.g.,
 ```
@@ -99,7 +101,7 @@ call g_tracer_add(tracer_list,package_name,&
 +       endif
 ```
 
-## Changes to atmos_tracer_driver component (receiver)
+### Changes to atmos_tracer_driver component (receiver)
 https://gitlab.gfdl.noaa.gov/fms/atmos_phys/-/merge_requests/20/diffs
 * Add a subroutine atmos_obgc_flux_init with a aof_set_coupler_flux call to match the corresponding call in OBGC module for the flux name,type,implementation
 ```
@@ -114,7 +116,7 @@ gas_fields%bc(ind_export2atm_obgc_chl)%field(ind_export_value_atm)%values(:,:)
 	Where ind_export2atm_obgc_chl corresponds to the return value of aof_set call above and ind_export_value_atm is the same value used in OBGC get_from_xgrid call
 
 
-## Changes to FMS component
+### Changes to FMS component
 https://github.com/NOAA-GFDL/FMS/compare/xanadu_esm4_20190304...nikizadehgfdl:export_value_ocn2atm?expand=1
 * Add the new fux_type in coupler/atmos_ocean_fluxes.F90 
 * Add the new indices to coupler_types.F90
