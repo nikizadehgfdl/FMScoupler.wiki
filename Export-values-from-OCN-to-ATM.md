@@ -23,7 +23,10 @@ git diff full/atmos_ocean_fluxes_calc.F90
 ```
 
 * Add a subroutine for flux_ocean_to_atmos in coupler. 
-This subroutine loops over Ice%ocean_fields%bc(n) (these are all the obgc tracers that have registered a flux_type), checks if the flux_type is of the new type 'export_value', in that case it put_to_xgrid the OCN value to be exported to atm (the value is set in ocean_BGC package). Then it get_from_xgrid the value on ATM grid. So basically it does Atm%fields%bc(n)%field(ind_export_value_atm)%values = Ice%ocean_fields%bc(n)%field(ind_export_value_ice)%values
+This subroutine loops over Ice%ocean_fields%bc(n) (these are all the obgc tracers that have registered a flux_type), checks if the flux_type is of the new type 'export_value', in that case it put_to_xgrid the OCN value to be exported to atm (the value is set in ocean_BGC package). Then it get_from_xgrid the value on ATM grid. So basically it does 
+```
+Atm%fields%bc(n)%field(ind_export_value_atm)%values = Ice%ocean_fields%bc(n)%field(ind_export_value_ice)%values
+```
 
 ## Changes to the ocean_BGC component (sender)
 * Indicate that a generic tracer has a flux_type of the new kind  'export_value', by adding the extra arguments  to the tracer call g_tracer_add. E.g.,
