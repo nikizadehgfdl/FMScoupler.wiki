@@ -1,8 +1,11 @@
-This is the details of a scheme to make (array) values of some fields on OCN grid available (exported) to ATM grid. Particularly the goal is to make the concentration of Chlorophyll calculated by the Ocean component (ocean_BGC COBALT , on OCN grid) available inside the Atmosphere component (atmos_shared/tracer_driver, on ATM grid) for subsequent Chemistry calculations. 
+
+
+This is a scheme to make (array) values of some fields on OCN grid available (exported) to ATM grid. Particularly the goal is to make the concentration of Chlorophyll calculated by the Ocean component (ocean_BGC COBALT , on OCN grid) available inside the Atmosphere component (atmos_shared/tracer_driver, on ATM grid) for subsequent Chemistry calculations.  
 
 The scheme makes use of the existing coupler-tracer mechanism of FMS and FMScoupler. This mechanism is already in heavy use in the ESM models for exchanging air-sea fluxes between OCN and ATM for some tracers, particularly gas fluxes like CO2 and deposition fluxes such as iron-dust. However, these are in the form of **fluxes** , with particular flux treatment applied in surface boundary layer. It is the goal of this new scheme to make **values** (as opposed to fluxes) calculated on the OCN grid directly available on the ATM grid, after going through the exchange grid interpolations of course.
 
-   
+
+
 ## Changes to the coupler
 https://github.com/NOAA-GFDL/FMScoupler/compare/xanadu_esm4_20190304...nikizadehgfdl:export_value_ocn2atm?expand=1
 * Call a subroutine for flux_ocean_to_atmos just before atmos loop. 
