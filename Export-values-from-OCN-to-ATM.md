@@ -1,5 +1,5 @@
 ## Plain Code Summary
-Ice%ocean_fields%bc(n)%field(ind_export_value_ice)%values --> Atm%fields%bc(n)%field(ind_export_value_atm)%values
+Ice%ocean_fields%bc(ind_export2atm_obgc_chl)%field(ind_export_value_ice)%values --> Atm%fields%bc(ind_export2atm_obgc_chl)%field(ind_export_value_atm)%values
 
 ## What is this about?
 This is a scheme to make (array) values of some fields on OCN grid available (exported) to ATM grid. Particularly the goal is to make the concentration of Chlorophyll calculated by the Ocean component (ocean_BGC COBALT , on OCN grid) available inside the Atmosphere component (atmos_shared/tracer_driver, on ATM grid) for subsequent Chemistry calculations.  
